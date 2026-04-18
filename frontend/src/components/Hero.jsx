@@ -23,13 +23,13 @@ export default function Hero() {
         aria-hidden
       />
       {/* Dark overlay + radial blue glow */}
-      <div className="absolute inset-0 -z-10 bg-zinc-950/75" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-[#0d0907]/80" aria-hidden />
       <div className="absolute inset-0 -z-10 bg-radial-blue" aria-hidden />
       <div className="absolute inset-0 -z-10 bg-grid opacity-40" aria-hidden />
 
       <div className="relative mx-auto flex max-w-7xl flex-col items-start px-6 py-20 sm:px-8 lg:py-32">
         <div className="fade-up max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-orange-300">
             <Sparkles className="h-3.5 w-3.5" />
             <span>{t.hero.overline}</span>
           </div>
@@ -39,7 +39,7 @@ export default function Hero() {
             className="mt-6 font-display text-5xl font-extrabold leading-[0.95] tracking-tighter text-white sm:text-6xl lg:text-7xl"
           >
             {t.hero.title1}
-            <span className="block bg-gradient-to-r from-blue-400 via-blue-300 to-sky-200 bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-orange-400 via-orange-300 to-sky-200 bg-clip-text text-transparent">
               {t.hero.title2}
             </span>
           </h1>
@@ -71,7 +71,7 @@ export default function Hero() {
         {/* Stats strip */}
         <div
           data-testid="hero-stats"
-          className="mt-20 grid w-full grid-cols-2 gap-4 border-t border-white/10 pt-10 sm:mt-24 sm:grid-cols-4 sm:gap-8"
+          className="mt-20 grid w-full grid-cols-2 gap-4 border-t border-white/10 pt-10 sm:mt-24 sm:grid-cols-3 sm:gap-8"
         >
           {t.hero.stats.map((s, i) => (
             <div key={i} className="relative">
@@ -90,7 +90,7 @@ export default function Hero() {
       </div>
 
       {/* Decorative bottom gradient */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#09090b]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#0d0907]" />
     </section>
   );
 }

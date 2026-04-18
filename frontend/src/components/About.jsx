@@ -58,9 +58,9 @@ export default function About() {
                   <div
                     key={v.title}
                     data-testid={`about-value-${i}`}
-                    className="group rounded-2xl border border-white/10 bg-zinc-900/50 p-5 transition-all hover:border-blue-500/40 hover:bg-zinc-900/80"
+                    className="group rounded-2xl border border-white/10 bg-zinc-900/50 p-5 transition-all hover:border-orange-500/40 hover:bg-zinc-900/80"
                   >
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-500/10 text-blue-300">
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-orange-500/30 bg-orange-500/10 text-orange-300">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h4 className="mt-4 font-display text-lg font-semibold text-white">

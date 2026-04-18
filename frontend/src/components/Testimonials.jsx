@@ -31,10 +31,10 @@ export default function Testimonials() {
             <article
               key={i}
               data-testid={`testimonial-card-${i}`}
-              className="group relative flex flex-col rounded-3xl border border-white/10 bg-zinc-900/60 p-6 backdrop-blur-sm transition-all hover:-translate-y-1 hover:border-blue-500/40 hover:bg-zinc-900/80"
+              className="group relative flex flex-col rounded-3xl border border-white/10 bg-zinc-900/60 p-6 backdrop-blur-sm transition-all hover:-translate-y-1 hover:border-orange-500/40 hover:bg-zinc-900/80"
             >
               <Quote
-                className="absolute right-5 top-5 h-8 w-8 text-blue-500/20 transition-colors group-hover:text-blue-500/40"
+                className="absolute right-5 top-5 h-8 w-8 text-orange-500/20 transition-colors group-hover:text-orange-500/40"
                 aria-hidden
               />
 
@@ -45,7 +45,7 @@ export default function Testimonials() {
                 {[0, 1, 2, 3, 4].map((s) => (
                   <Star
                     key={s}
-                    className="h-4 w-4 fill-blue-400 text-blue-400"
+                    className="h-4 w-4 fill-orange-400 text-orange-400"
                   />
                 ))}
               </div>
@@ -55,7 +55,7 @@ export default function Testimonials() {
               </p>
 
               <div className="mt-6 flex items-center gap-3 border-t border-white/5 pt-5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-700 font-display font-bold text-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-orange-700 font-display font-bold text-white">
                   {item.name.charAt(0)}
                 </div>
                 <div>

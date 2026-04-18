@@ -5,16 +5,22 @@ import { LANGS } from "../lib/translations";
 
 function LogoMark() {
   return (
-    <div className="flex items-center gap-2.5" data-testid="site-logo">
-      <div className="relative h-9 w-9 rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 shadow-[0_0_30px_rgba(37,99,235,0.5)]">
-        <div className="absolute inset-0 flex items-center justify-center font-display text-lg font-extrabold text-white">
-          H
-        </div>
-        <div className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full bg-blue-300 float-y" />
+    <div className="flex items-center gap-3" data-testid="site-logo">
+      <div className="relative h-11 w-11 overflow-hidden rounded-xl border border-white/10 bg-[#2b1810] shadow-[0_0_30px_rgba(234,88,12,0.35)]">
+        <img
+          src="/hardtek-logo.jpg"
+          alt="Hardtek"
+          className="h-full w-full object-cover"
+        />
       </div>
-      <span className="font-display text-xl font-bold tracking-tight text-white">
-        Hard<span className="text-blue-400">tek</span>
-      </span>
+      <div className="flex flex-col leading-none">
+        <span className="font-display text-xl font-extrabold tracking-tight text-white">
+          Hard<span className="text-orange-400">tek</span>
+        </span>
+        <span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-orange-400/80 sm:block">
+          Votre PC, notre priorité
+        </span>
+      </div>
     </div>
   );
 }
@@ -36,7 +42,7 @@ function LanguageSelector() {
       <button
         data-testid="language-selector-button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-blue-500/50 hover:text-white transition-all"
+        className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-orange-500/50 hover:text-white transition-all"
       >
         <span>{current.label}</span>
         <ChevronDown
@@ -58,7 +64,7 @@ function LanguageSelector() {
               }}
               className={`block w-full px-4 py-2 text-left text-xs font-semibold transition-colors ${
                 l.code === lang
-                  ? "bg-blue-600/20 text-blue-300"
+                  ? "bg-orange-600/20 text-orange-300"
                   : "text-zinc-300 hover:bg-white/5 hover:text-white"
               }`}
             >
@@ -122,7 +128,7 @@ export default function Header() {
               className="group relative text-sm font-medium text-zinc-300 transition-colors hover:text-white"
             >
               {l.label}
-              <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-blue-500 transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-orange-500 transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </nav>
@@ -133,7 +139,7 @@ export default function Header() {
             href="#contact"
             data-testid="nav-quote-cta"
             onClick={(e) => go(e, "#contact")}
-            className="hidden rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(37,99,235,0.6)] transition-all hover:bg-blue-500 md:inline-flex"
+            className="hidden rounded-full bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(234,88,12,0.6)] transition-all hover:bg-orange-500 md:inline-flex"
           >
             {t.nav.quote}
           </a>
@@ -170,7 +176,7 @@ export default function Header() {
               href="#contact"
               data-testid="mobile-quote-cta"
               onClick={(e) => go(e, "#contact")}
-              className="mt-2 rounded-full bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white"
+              className="mt-2 rounded-full bg-orange-600 px-4 py-3 text-center text-sm font-semibold text-white"
             >
               {t.nav.quote}
             </a>

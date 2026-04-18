@@ -59,16 +59,16 @@ export default function Contact() {
               <a
                 data-testid="contact-phone-link"
                 href={`tel:${HARDTEK.phoneRaw}`}
-                className="group flex items-start gap-4 rounded-2xl border border-white/10 bg-zinc-900/50 p-5 transition-all hover:border-blue-500/40 hover:bg-zinc-900/80"
+                className="group flex items-start gap-4 rounded-2xl border border-white/10 bg-zinc-900/50 p-5 transition-all hover:border-orange-500/40 hover:bg-zinc-900/80"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-orange-300">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                     {t.contact.phone}
                   </div>
-                  <div className="mt-1 font-display text-lg font-semibold text-white group-hover:text-blue-300">
+                  <div className="mt-1 font-display text-lg font-semibold text-white group-hover:text-orange-300">
                     {HARDTEK.phoneDisplay}
                   </div>
                 </div>
@@ -77,16 +77,16 @@ export default function Contact() {
               <a
                 data-testid="contact-email-link"
                 href={`mailto:${HARDTEK.email}`}
-                className="group flex items-start gap-4 rounded-2xl border border-white/10 bg-zinc-900/50 p-5 transition-all hover:border-blue-500/40 hover:bg-zinc-900/80"
+                className="group flex items-start gap-4 rounded-2xl border border-white/10 bg-zinc-900/50 p-5 transition-all hover:border-orange-500/40 hover:bg-zinc-900/80"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-orange-300">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                     {t.contact.email}
                   </div>
-                  <div className="mt-1 break-all font-display text-lg font-semibold text-white group-hover:text-blue-300">
+                  <div className="mt-1 break-all font-display text-lg font-semibold text-white group-hover:text-orange-300">
                     {HARDTEK.email}
                   </div>
                 </div>
@@ -96,7 +96,7 @@ export default function Contact() {
                 data-testid="contact-address"
                 className="flex items-start gap-4 rounded-2xl border border-white/10 bg-zinc-900/50 p-5"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-orange-300">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
@@ -133,7 +133,7 @@ export default function Contact() {
                     onChange={onChange}
                     required
                     maxLength={120}
-                    className="w-full rounded-xl border border-white/10 bg-zinc-950/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500/60 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full rounded-xl border border-white/10 bg-zinc-950/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-orange-500/60 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
                     placeholder="John Doe"
                   />
                 </div>
@@ -148,7 +148,7 @@ export default function Contact() {
                     value={form.email}
                     onChange={onChange}
                     required
-                    className="w-full rounded-xl border border-white/10 bg-zinc-950/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500/60 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full rounded-xl border border-white/10 bg-zinc-950/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-orange-500/60 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -163,7 +163,7 @@ export default function Contact() {
                   name="service"
                   value={form.service}
                   onChange={onChange}
-                  className="w-full rounded-xl border border-white/10 bg-zinc-950/60 px-4 py-3 text-sm text-white focus:border-blue-500/60 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full rounded-xl border border-white/10 bg-zinc-950/60 px-4 py-3 text-sm text-white focus:border-orange-500/60 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
                 >
                   <option value="">{t.contact.form.selectService}</option>
                   {t.contact.form.services.map((s) => (
@@ -186,7 +186,7 @@ export default function Contact() {
                   required
                   rows={5}
                   maxLength={3000}
-                  className="w-full resize-none rounded-xl border border-white/10 bg-zinc-950/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500/60 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full resize-none rounded-xl border border-white/10 bg-zinc-950/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-orange-500/60 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
                   placeholder="..."
                 />
               </div>

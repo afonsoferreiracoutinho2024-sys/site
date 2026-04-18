@@ -42,15 +42,22 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand */}
           <div className="md:col-span-5">
-            <div className="flex items-center gap-2.5">
-              <div className="relative h-9 w-9 rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 shadow-[0_0_30px_rgba(37,99,235,0.5)]">
-                <div className="absolute inset-0 flex items-center justify-center font-display text-lg font-extrabold text-white">
-                  H
-                </div>
+            <div className="flex items-center gap-3">
+              <div className="relative h-12 w-12 overflow-hidden rounded-xl border border-white/10 bg-[#2b1810] shadow-[0_0_30px_rgba(234,88,12,0.35)]">
+                <img
+                  src="/hardtek-logo.jpg"
+                  alt="Hardtek"
+                  className="h-full w-full object-cover"
+                />
               </div>
-              <span className="font-display text-xl font-bold tracking-tight text-white">
-                Hard<span className="text-blue-400">tek</span>
-              </span>
+              <div className="flex flex-col leading-none">
+                <span className="font-display text-xl font-extrabold tracking-tight text-white">
+                  Hard<span className="text-orange-400">tek</span>
+                </span>
+                <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-orange-400/80">
+                  Votre PC, notre priorité
+                </span>
+              </div>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
               {t.footer.tagline}
@@ -63,7 +70,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition-all hover:border-blue-500/50 hover:bg-blue-500/10 hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition-all hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-white"
               >
                 <Instagram className="h-4 w-4" />
               </a>
@@ -73,7 +80,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition-all hover:border-blue-500/50 hover:bg-blue-500/10 hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition-all hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-white"
               >
                 <TikTokIcon className="h-4 w-4" />
               </a>
@@ -108,7 +115,7 @@ export default function Footer() {
             </div>
             <ul className="mt-5 space-y-3 text-sm text-zinc-400">
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-orange-400" />
                 <a
                   href={`tel:${HARDTEK.phoneRaw}`}
                   className="hover:text-white"
@@ -117,7 +124,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-orange-400" />
                 <a
                   href={`mailto:${HARDTEK.email}`}
                   className="break-all hover:text-white"
@@ -126,7 +133,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange-400" />
                 <span>
                   {HARDTEK.address.line}, {HARDTEK.address.city},{" "}
                   {HARDTEK.address.country}

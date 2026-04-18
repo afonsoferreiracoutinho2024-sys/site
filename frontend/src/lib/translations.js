@@ -19,7 +19,6 @@ export const translations = {
       ctaContact: "Contact rapide",
       statsTitle: "Pourquoi Hardtek",
       stats: [
-        { k: "500+", v: "Appareils réparés" },
         { k: "24h", v: "Délai moyen" },
         { k: "100%", v: "Transparence" },
         { k: "5★", v: "Note clients" },
@@ -40,8 +39,9 @@ export const translations = {
         ],
       },
       config: {
-        label: "Configuration",
+        label: "Configuration & montage",
         items: [
+          "Montage de PC sur mesure",
           "Installation et configuration PC",
           "Paramétrage logiciels et systèmes",
           "Mises à jour et optimisation",
@@ -119,6 +119,7 @@ export const translations = {
         selectService: "Sélectionnez un service",
         services: [
           "Réparation PC",
+          "Montage de PC sur mesure",
           "Suppression de virus",
           "Optimisation",
           "Configuration",
@@ -154,7 +155,6 @@ export const translations = {
       ctaContact: "Quick contact",
       statsTitle: "Why Hardtek",
       stats: [
-        { k: "500+", v: "Devices repaired" },
         { k: "24h", v: "Average turnaround" },
         { k: "100%", v: "Transparency" },
         { k: "5★", v: "Client rating" },
@@ -175,8 +175,9 @@ export const translations = {
         ],
       },
       config: {
-        label: "Setup",
+        label: "Setup & custom PC build",
         items: [
+          "Custom PC build",
           "PC installation & setup",
           "Software & OS configuration",
           "Updates & optimization",
@@ -253,6 +254,7 @@ export const translations = {
         selectService: "Select a service",
         services: [
           "PC Repair",
+          "Custom PC build",
           "Virus removal",
           "Optimization",
           "Setup",
@@ -288,7 +290,6 @@ export const translations = {
       ctaContact: "Contato rápido",
       statsTitle: "Por que Hardtek",
       stats: [
-        { k: "500+", v: "Aparelhos reparados" },
         { k: "24h", v: "Prazo médio" },
         { k: "100%", v: "Transparência" },
         { k: "5★", v: "Nota dos clientes" },
@@ -309,8 +310,9 @@ export const translations = {
         ],
       },
       config: {
-        label: "Configuração",
+        label: "Configuração & montagem",
         items: [
+          "Montagem de PC personalizado",
           "Instalação e configuração de PC",
           "Configuração de softwares e sistemas",
           "Atualização e otimização",
@@ -387,6 +389,7 @@ export const translations = {
         selectService: "Selecione um serviço",
         services: [
           "Reparo de PC",
+          "Montagem de PC personalizado",
           "Remoção de vírus",
           "Otimização",
           "Configuração",
