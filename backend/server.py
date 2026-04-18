@@ -11,6 +11,8 @@ import uuid
 from datetime import datetime, timezone, timedelta
 import bcrypt
 import jwt
+import asyncio
+import resend
 
 
 ROOT_DIR = Path(__file__).parent
@@ -25,6 +27,13 @@ JWT_SECRET = os.environ['JWT_SECRET']
 JWT_ALGORITHM = "HS256"
 ACCESS_TOKEN_MINUTES = 60 * 8  # 8h
 REFRESH_TOKEN_DAYS = 7
+
+# Resend
+RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
+SENDER_EMAIL = os.environ.get("SENDER_EMAIL", "onboarding@resend.dev")
+NOTIFICATION_EMAIL = os.environ.get("NOTIFICATION_EMAIL", "")
+if RESEND_API_KEY:
+    resend.api_key = RESEND_API_KEY
 
 # Create the main app without a prefix
 app = FastAPI(title="Hardtek API")
@@ -158,7 +167,63 @@ async def create_contact_message(payload: ContactMessageCreate):
     doc = obj.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     await db.contact_messages.insert_one(doc)
+
+    # Fire-and-forget email notification (do not break form if it fails)
+    asyncio.create_task(_notify_new_contact(obj))
+
     return obj
+
+
+async def _notify_new_contact(msg: ContactMessage) -> None:
+    if not RESEND_API_KEY or not NOTIFICATION_EMAIL:
+        return
+    try:
+        service_line = msg.service or "Non précisé"
+        safe_message = (msg.message or "").replace("\n", "<br>")
+        html = f"""
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background:#0d0907; padding:32px; color:#faf4ec;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px; margin:0 auto; background:#18120e; border:1px solid rgba(255,255,255,0.08); border-radius:16px; overflow:hidden;">
+            <tr>
+              <td style="padding:24px 28px; background:linear-gradient(135deg,#ea580c,#f97316); color:#ffffff;">
+                <div style="font-size:12px; letter-spacing:2px; text-transform:uppercase; font-weight:700; opacity:0.85;">Hardtek · Nouveau message</div>
+                <div style="font-size:22px; font-weight:800; margin-top:4px;">{msg.name}</div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px 28px;">
+                <table width="100%" cellspacing="0" cellpadding="0" style="font-size:14px; color:#d4d4d8;">
+                  <tr><td style="padding:6px 0; color:#a1a1aa; width:110px;">Email</td><td><a href="mailto:{msg.email}" style="color:#fb923c; text-decoration:none;">{msg.email}</a></td></tr>
+                  <tr><td style="padding:6px 0; color:#a1a1aa;">Service</td><td style="color:#fafafa;">{service_line}</td></tr>
+                  <tr><td style="padding:6px 0; color:#a1a1aa; vertical-align:top;">Reçu le</td><td style="color:#fafafa;">{msg.created_at.strftime('%d/%m/%Y %H:%M UTC')}</td></tr>
+                </table>
+                <div style="margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.08);">
+                  <div style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#a1a1aa; font-weight:700;">Message</div>
+                  <div style="margin-top:10px; font-size:14px; line-height:1.6; color:#fafafa; white-space:pre-wrap;">{safe_message}</div>
+                </div>
+                <div style="margin-top:24px;">
+                  <a href="mailto:{msg.email}" style="display:inline-block; background:#ea580c; color:#fff; padding:10px 18px; border-radius:999px; text-decoration:none; font-weight:600; font-size:13px;">Répondre à {msg.name}</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:14px 28px; background:#0d0907; color:#71717a; font-size:11px; text-align:center;">
+                Envoyé automatiquement depuis le site Hardtek — Rue des Terreaux 11, 1350 Orbe
+              </td>
+            </tr>
+          </table>
+        </div>
+        """
+        params = {
+            "from": f"Hardtek Site <{SENDER_EMAIL}>",
+            "to": [NOTIFICATION_EMAIL],
+            "reply_to": msg.email,
+            "subject": f"[Hardtek] Nouveau message de {msg.name}",
+            "html": html,
+        }
+        await asyncio.to_thread(resend.Emails.send, params)
+        logging.info(f"Resend notification sent for contact {msg.id}")
+    except Exception as e:
+        logging.error(f"Failed to send notification email: {e}")
 
 
 @api_router.get("/contact", response_model=List[ContactMessage])
