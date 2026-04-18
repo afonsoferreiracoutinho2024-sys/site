@@ -16,9 +16,7 @@ function WhatsAppIcon({ className }) {
 
 export default function FloatingWhatsApp() {
   const { t } = useLang();
-  const msg = encodeURIComponent(
-    t.hero.ctaContact + " - Hardtek: " + (t?.hero?.overline || "")
-  );
+  const msg = encodeURIComponent(t.whatsappIntro);
   const href = `https://wa.me/${HARDTEK.whatsappRaw}?text=${msg}`;
   return (
     <a

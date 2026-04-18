@@ -58,6 +58,8 @@ export default function QuickQuote() {
       fr: "Bonjour Hardtek, je souhaite un devis express :",
       en: "Hello Hardtek, I would like a quick quote:",
       pt: "Olá Hardtek, gostaria de um orçamento rápido:",
+      it: "Ciao Hardtek, vorrei un preventivo rapido:",
+      de: "Hallo Hardtek, ich hätte gerne ein schnelles Angebot:",
     }[lang];
     const dLabel = q.devices.find((d) => d.key === device)?.label || "";
     const iLabel = q.issues.find((i) => i.key === issue)?.label || "";
