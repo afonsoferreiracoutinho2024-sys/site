@@ -1,7 +1,9 @@
 import { useEffect } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 import { Toaster } from "sonner";
 import { LanguageProvider } from "./contexts/LanguageContext";
+import { AuthProvider } from "./contexts/AuthContext";
 import useReveal from "./hooks/useReveal";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
@@ -12,8 +14,11 @@ import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
 
-function Site() {
+function PublicSite() {
   useReveal();
 
   useEffect(() => {
@@ -33,25 +38,40 @@ function Site() {
       </main>
       <Footer />
       <FloatingWhatsApp />
-      <Toaster
-        theme="dark"
-        position="top-right"
-        toastOptions={{
-          style: {
-            background: "#18181b",
-            border: "1px solid rgba(255,255,255,0.08)",
-            color: "#fafafa",
-          },
-        }}
-      />
     </div>
   );
 }
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <Site />
-    </LanguageProvider>
+    <AuthProvider>
+      <LanguageProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<PublicSite />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute>
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+          <Toaster
+            theme="dark"
+            position="top-right"
+            toastOptions={{
+              style: {
+                background: "#18181b",
+                border: "1px solid rgba(255,255,255,0.08)",
+                color: "#fafafa",
+              },
+            }}
+          />
+        </BrowserRouter>
+      </LanguageProvider>
+    </AuthProvider>
   );
 }
