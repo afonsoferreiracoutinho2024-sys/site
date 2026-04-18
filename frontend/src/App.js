@@ -5,6 +5,7 @@ import { LanguageProvider } from "./contexts/LanguageContext";
 import useReveal from "./hooks/useReveal";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import QuickQuote from "./components/QuickQuote";
 import Services from "./components/Services";
 import About from "./components/About";
 import Testimonials from "./components/Testimonials";
@@ -24,6 +25,7 @@ function Site() {
       <Header />
       <main>
         <Hero />
+        <QuickQuote />
         <Services />
         <About />
         <Testimonials />
