@@ -1,0 +1,102 @@
+{
+  "theme": "dark",
+  "archetype": "4 (Swiss & High-Contrast / Tech Brutalism with Electric Blue)",
+  "colors": {
+    "background": "#09090b",
+    "surface": "#18181b",
+    "surface_glass": "rgba(24, 24, 27, 0.6)",
+    "primary": "#2563eb",
+    "primary_hover": "#1d4ed8",
+    "primary_glow": "rgba(37, 99, 235, 0.3)",
+    "text_main": "#fafafa",
+    "text_muted": "#a1a1aa",
+    "border": "rgba(255, 255, 255, 0.1)"
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Manrope",
+    "h1": "text-5xl sm:text-6xl font-bold tracking-tighter text-zinc-50",
+    "h2": "text-3xl sm:text-4xl font-bold tracking-tight text-zinc-50",
+    "h3": "text-xl sm:text-2xl font-semibold tracking-tight text-zinc-50",
+    "body": "text-base leading-relaxed text-zinc-400",
+    "overline": "text-xs font-bold uppercase tracking-[0.2em] text-blue-500"
+  },
+  "spacing": {
+    "section_padding": "py-24 sm:py-32",
+    "container": "max-w-7xl mx-auto px-6 sm:px-8",
+    "grid_gap": "gap-8 lg:gap-12"
+  },
+  "layout_patterns": {
+    "hero": "Full height min-h-[90vh] flex items-center with centered content or bold asymmetrical 2-column layout. Hero image has bg-zinc-950/70 overlay to ensure text contrast.",
+    "services_bento": "Asymmetrical 3-card bento grid (grid-cols-1 md:grid-cols-12). Main card (Réparation) spans 8 cols, Vente and Configuration span 4 cols. Heavy use of glassmorphism and subtle blue glowing borders on hover.",
+    "about": "2-column layout with high-contrast mission statement and a grid of 3 value cards (Efficacité, Transparence, Qualité).",
+    "testimonials": "Carousel or multi-column grid of cards with 5 electric-blue stars.",
+    "contact": "2-column layout: Left side contact details & map (dark mode styling), right side minimalist contact form."
+  },
+  "components": {
+    "button_primary": "bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-md transition-all duration-300 hover:shadow-[0_0_20px_rgba(37,99,235,0.4)]",
+    "button_secondary": "bg-transparent border border-zinc-700 hover:border-zinc-500 text-zinc-50 font-semibold py-3 px-6 rounded-md backdrop-blur-sm transition-all duration-300",
+    "card_glass": "bg-zinc-900/60 backdrop-blur-xl border border-white/5 rounded-xl p-8 hover:border-blue-500/30 transition-all duration-300",
+    "floating_whatsapp": "fixed bottom-6 right-6 z-50 bg-green-500 text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform cursor-pointer flex items-center justify-center",
+    "language_selector": "absolute top-6 right-6 sm:fixed sm:top-6 sm:right-8 z-50 flex gap-2 text-sm font-semibold text-zinc-400"
+  },
+  "media": {
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://static.prod-images.emergentagent.com/jobs/680f20c0-c143-4828-9d8b-2bc29b64e487/images/64026fedf7c3cce4e25e6bbed70ec725d3cf17e5aacc351ab4b79b43a6ce1201.png",
+        "description": "Abstract dark futuristic technology background, deep black with glowing electric blue circuit board traces",
+        "placement": "Hero section background with dark overlay"
+      },
+      {
+        "category": "service_repair",
+        "url": "https://static.prod-images.emergentagent.com/jobs/680f20c0-c143-4828-9d8b-2bc29b64e487/images/6d8c12809fde82dfc6992d436dd5241fb581e8ea811291e8a3c81d5f2dbd30a2.png",
+        "description": "High-end cinematic shot of a modern PC motherboard being repaired, glowing electric blue ambient lighting",
+        "placement": "Réparation & maintenance service card background or image"
+      },
+      {
+        "category": "service_sales",
+        "url": "https://static.prod-images.emergentagent.com/jobs/680f20c0-c143-4828-9d8b-2bc29b64e487/images/0f75fe8093b547ad529af0d296ee53882c5f56329dcb3666673a0bde6f0ddeae.png",
+        "description": "Sleek modern smartphones and a premium laptop arranged neatly on a dark matte gray tech desk",
+        "placement": "Vente (ordinateurs, smartphones) service card image"
+      },
+      {
+        "category": "testimonial_bg",
+        "url": "https://static.prod-images.emergentagent.com/jobs/680f20c0-c143-4828-9d8b-2bc29b64e487/images/708671daeecdad545369670f79ab0f7e6cd04f3a1a75a0f49fc2ff8861bce9eb.png",
+        "description": "Dark premium tech workspace, glowing blue screens in the background",
+        "placement": "Testimonials section background"
+      },
+      {
+        "category": "service_config",
+        "url": "https://images.unsplash.com/photo-1657653464178-b4dd0879df5c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwzfHxwYyUyMHJlcGFpciUyMHRlY2huaWNpYW4lMjBtb2Rlcm58ZW58MHx8fHwxNzc2NTE3MzY3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Person using a touch screen device / modern tech interface",
+        "placement": "Configuration service card image"
+      },
+      {
+        "category": "about_image",
+        "url": "https://images.unsplash.com/photo-1756801370266-f589801cedc3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxjb21wdXRlciUyMG1vdGhlcmJvYXJkJTIwcmVwYWlyfGVufDB8fHx8MTc3NjUxNzM4Mnww&ixlib=rb-4.1.0&q=85",
+        "description": "Hand installing a computer processor onto a motherboard",
+        "placement": "About section visual to emphasize physical reliability and quality"
+      }
+    ]
+  },
+  "icons": {
+    "library": "lucide-react",
+    "instructions": "Use Lucide React for UI icons (ChevronRight, Wrench, Laptop, ShieldCheck, Star). Use react-icons/fa or react-icons/si for brand logos (WhatsApp, Instagram, TikTok) if Lucide does not have them, or use Lucide's Instagram/Smartphone."
+  },
+  "animations": {
+    "hover_states": "All buttons should scale slightly (scale-105) and increase shadow/glow. Links should turn white. Cards should elevate and reveal an electric blue border tint.",
+    "scroll_reveal": "Use Framer Motion to fade up (y: 20, opacity: 0) section content on viewport entry with staggered children."
+  },
+  "instructions_to_main_agent": [
+    "Install 'lucide-react' for UI icons and 'framer-motion' for scroll animations.",
+    "Use 'Outfit' for headings and 'Manrope' for body text (import via Google Fonts).",
+    "Build a one-page scrollable marketing site with Header, Hero, Services, About, Testimonials, Contact, and Footer.",
+    "Ensure the floating WhatsApp button is prominent and fixed at bottom-right.",
+    "Implement a language selector (FR | EN | PT) in the header (can be purely visual/mocked).",
+    "For the Services Bento Grid, 'Réparation & maintenance' should be the prominent wide card, featuring the glowing motherboard image. The other two (Configuration, Vente) can be square side-by-side or stacked.",
+    "The Contact form must include fields for Name, Email, Service Needed, and Message. Next to the form, prominently display Address (Rue des Terreaux 11, 1350 Orbe), Phone (+41 76 524 11 66), and Email (hardtek.officiel@outlook.com).",
+    "Use a deep dark theme exclusively. Do not build a light mode toggle unless required. Colors are heavily weighted to #09090b with Electric Blue (#2563eb or #3b82f6) CTAs.",
+    "Ensure 'data-testid' is added to all interactive elements (buttons, inputs, language selectors)."
+  ]
+}
